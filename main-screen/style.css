@@ -1,0 +1,264 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Malgun Gothic", sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(126, 76, 184, 0.32), transparent 55%),
+    radial-gradient(ellipse at 15% 20%,
+      rgba(74, 65, 153, 0.25), transparent 45%),
+    radial-gradient(ellipse at 85% 80%,
+      rgba(137, 69, 155, 0.22), transparent 45%),
+    linear-gradient(135deg, #090719, #17102f 55%, #26133d);
+  overflow: hidden;
+}
+
+/* 우주 배경 */
+.space {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 은은한 별 */
+.stars,
+.stars-small {
+  position: absolute;
+  inset: -100%;
+  background-repeat: repeat;
+  animation: star-drift 100s linear infinite;
+}
+
+.stars {
+  opacity: 0.65;
+  background-image:
+    radial-gradient(1px 1px at 30px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 150px 170px, #fff, transparent),
+    radial-gradient(2px 2px at 270px 90px, #e7d5ff, transparent),
+    radial-gradient(1px 1px at 380px 260px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 310px, #fff, transparent);
+  background-size: 420px 420px;
+}
+
+.stars-small {
+  opacity: 0.35;
+  background-image:
+    radial-gradient(1px 1px at 50px 70px, white, transparent),
+    radial-gradient(1px 1px at 190px 220px, #d9c1ff, transparent),
+    radial-gradient(1px 1px at 330px 130px, white, transparent);
+  background-size: 350px 350px;
+  animation-duration: 150s;
+  animation-direction: reverse;
+}
+
+@keyframes star-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(420px);
+  }
+}
+
+/* 별똥별 */
+.shooting-star {
+  position: absolute;
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(218, 190, 255, 0.25),
+    rgba(255, 255, 255, 0.9)
+  );
+  border-radius: 50%;
+  filter: drop-shadow(0 0 3px rgba(222, 192, 255, 0.8));
+  opacity: 0;
+  transform: rotate(35deg);
+  animation: shooting 7s ease-in infinite;
+}
+
+.shooting-star::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 5px 2px rgba(255, 255, 255, 0.7);
+}
+
+.star-one {
+  top: 12%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.star-two {
+  top: 35%;
+  left: 65%;
+  animation-delay: 2s;
+  animation-duration: 8s;
+}
+
+.star-three {
+  top: 65%;
+  left: 40%;
+  animation-delay: 4s;
+  animation-duration: 9s;
+}
+
+@keyframes shooting {
+  0%, 65% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(35deg);
+  }
+
+  68% {
+    opacity: 0.8;
+  }
+
+  76% {
+    opacity: 0;
+    transform: translate(230px, 160px) rotate(35deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(230px, 160px) rotate(35deg);
+  }
+}
+
+/* 상단 영역 */
+.topbar {
+  position: relative;
+  z-index: 1;
+  height: 90px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #e8c9ff;
+}
+
+.topbar p {
+  font-size: 14px;
+  color: #c9b9df;
+}
+
+/* 메인 영역 */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.hero-content {
+  animation: appear 1.5s ease;
+}
+
+.subtitle {
+  margin-bottom: 28px;
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: #e0c8ff;
+}
+
+h1 {
+  margin-bottom: 25px;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-shadow: 0 0 25px rgba(208, 159, 255, 0.45);
+}
+
+.description {
+  margin-bottom: 45px;
+  font-size: 16px;
+  color: #d2c5e5;
+  letter-spacing: 1px;
+}
+
+/* 시작 버튼 */
+.start-button {
+  padding: 19px 42px;
+  border: 1px solid rgba(227, 194, 255, 0.8);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #e1c5ff, #a879df);
+  color: #241039;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(190, 135, 255, 0.3);
+  transition: all 0.35s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px rgba(190, 135, 255, 0.5);
+}
+
+/* 등장 애니메이션 */
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .topbar {
+    height: 75px;
+    padding: 0 20px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .topbar p {
+    font-size: 11px;
+  }
+
+  .subtitle {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .start-button {
+    padding: 16px 28px;
+    font-size: 15px;
+  }
+}
