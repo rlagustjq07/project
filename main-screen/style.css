@@ -1,92 +1,92 @@
 
-/* 배경 */
+/* 우주 배경 */
 .background {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 75% 85%, rgba(139, 91, 190, 0.2), transparent 45%),
-    radial-gradient(ellipse at 12% 75%, rgba(112, 76, 165, 0.22), transparent 48%),
-    radial-gradient(ellipse at 80% 15%, rgba(105, 83, 190, 0.25), transparent 48%),
-    radial-gradient(ellipse at 48% 45%, rgba(91, 58, 145, 0.25), transparent 58%),
-    linear-gradient(125deg, #160d2b, #281641 48%, #201333);
+    radial-gradient(ellipse at 22% 28%, rgba(91, 48, 160, 0.34), transparent 42%),
+    radial-gradient(ellipse at 78% 65%, rgba(42, 75, 165, 0.3), transparent 45%),
+    radial-gradient(ellipse at 55% 10%, rgba(75, 55, 145, 0.2), transparent 45%),
+    radial-gradient(ellipse at 10% 90%, rgba(35, 65, 125, 0.2), transparent 42%),
+    linear-gradient(135deg, #080817 0%, #17102f 38%, #10152e 72%, #080b19 100%);
 }
 
-/* 은은한 보라색 빛 */
+/* 왼쪽 위 보라색 성운 */
 .background::before {
   content: "";
   position: absolute;
-  width: 850px;
-  height: 850px;
-  left: -250px;
-  top: -350px;
+  width: 900px;
+  height: 900px;
+  left: -300px;
+  top: -400px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(145, 105, 205, 0.25),
-    rgba(145, 105, 205, 0.08) 45%,
+    rgba(133, 75, 210, 0.3),
+    rgba(100, 65, 175, 0.13) 42%,
     transparent 70%
   );
-  filter: blur(55px);
-  animation: lightFlow 16s ease-in-out infinite alternate;
+  filter: blur(65px);
+  animation: lightFlow 18s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-/* 오른쪽 아래의 은은한 자주색 빛 */
+/* 오른쪽 아래 푸른 성운 */
 .background::after {
   content: "";
   position: absolute;
-  width: 850px;
-  height: 850px;
-  right: -250px;
-  bottom: -400px;
+  width: 950px;
+  height: 950px;
+  right: -300px;
+  bottom: -450px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(125, 83, 170, 0.23),
-    rgba(125, 83, 170, 0.08) 45%,
+    rgba(55, 95, 195, 0.28),
+    rgba(75, 65, 165, 0.12) 45%,
     transparent 70%
   );
-  filter: blur(60px);
-  animation: lightFlow 20s ease-in-out infinite alternate-reverse;
+  filter: blur(70px);
+  animation: lightFlow 22s ease-in-out infinite alternate-reverse;
   pointer-events: none;
 }
 
-/* 부드럽게 움직이는 빛 */
+/* 천천히 움직이는 성운 */
 .nebula {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
+  filter: blur(110px);
   pointer-events: none;
-  animation: nebulaMove 18s ease-in-out infinite alternate;
+  animation: nebulaMove 20s ease-in-out infinite alternate;
 }
 
 .nebula-one {
-  width: 450px;
-  height: 450px;
-  background: #8060b5;
-  opacity: 0.16;
-  top: 15%;
-  left: 25%;
+  width: 520px;
+  height: 520px;
+  background: #7650c5;
+  opacity: 0.2;
+  top: 12%;
+  left: 24%;
 }
 
 .nebula-two {
-  width: 420px;
-  height: 420px;
-  background: #76528f;
-  opacity: 0.14;
+  width: 480px;
+  height: 480px;
+  background: #426fc5;
+  opacity: 0.18;
   right: -100px;
   bottom: -100px;
-  animation-delay: -6s;
+  animation-delay: -7s;
 }
 
 .nebula-three {
-  width: 380px;
-  height: 380px;
-  background: #66539c;
-  opacity: 0.13;
-  left: -100px;
-  top: 30%;
-  animation-delay: -10s;
+  width: 420px;
+  height: 420px;
+  background: #55428f;
+  opacity: 0.16;
+  left: -120px;
+  top: 45%;
+  animation-delay: -11s;
 }
