@@ -6,14 +6,14 @@
   z-index: -1;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 75% 85%, rgba(205, 48, 112, 0.38), transparent 42%),
-    radial-gradient(ellipse at 12% 75%, rgba(178, 43, 158, 0.35), transparent 45%),
-    radial-gradient(ellipse at 80% 15%, rgba(119, 48, 225, 0.42), transparent 48%),
-    radial-gradient(ellipse at 48% 45%, rgba(130, 40, 190, 0.38), transparent 58%),
-    linear-gradient(125deg, #1c0a36, #421052 48%, #32103e);
+    radial-gradient(ellipse at 75% 85%, rgba(139, 91, 190, 0.2), transparent 45%),
+    radial-gradient(ellipse at 12% 75%, rgba(112, 76, 165, 0.22), transparent 48%),
+    radial-gradient(ellipse at 80% 15%, rgba(105, 83, 190, 0.25), transparent 48%),
+    radial-gradient(ellipse at 48% 45%, rgba(91, 58, 145, 0.25), transparent 58%),
+    linear-gradient(125deg, #160d2b, #281641 48%, #201333);
 }
 
-/* 왼쪽 위의 보라색 빛 */
+/* 은은한 보라색 빛 */
 .background::before {
   content: "";
   position: absolute;
@@ -24,16 +24,16 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(160, 65, 255, 0.4),
-    rgba(160, 65, 255, 0.12) 45%,
+    rgba(145, 105, 205, 0.25),
+    rgba(145, 105, 205, 0.08) 45%,
     transparent 70%
   );
-  filter: blur(45px);
+  filter: blur(55px);
   animation: lightFlow 16s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-/* 오른쪽 아래의 붉은 자주색 빛 */
+/* 오른쪽 아래의 은은한 자주색 빛 */
 .background::after {
   content: "";
   position: absolute;
@@ -44,20 +44,20 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(226, 55, 135, 0.38),
-    rgba(183, 47, 158, 0.16) 45%,
+    rgba(125, 83, 170, 0.23),
+    rgba(125, 83, 170, 0.08) 45%,
     transparent 70%
   );
-  filter: blur(50px);
+  filter: blur(60px);
   animation: lightFlow 20s ease-in-out infinite alternate-reverse;
   pointer-events: none;
 }
 
-/* 움직이는 빛 */
+/* 부드럽게 움직이는 빛 */
 .nebula {
   position: absolute;
   border-radius: 50%;
-  filter: blur(85px);
+  filter: blur(100px);
   pointer-events: none;
   animation: nebulaMove 18s ease-in-out infinite alternate;
 }
@@ -65,8 +65,8 @@
 .nebula-one {
   width: 450px;
   height: 450px;
-  background: #a33cff;
-  opacity: 0.24;
+  background: #8060b5;
+  opacity: 0.16;
   top: 15%;
   left: 25%;
 }
@@ -74,8 +74,8 @@
 .nebula-two {
   width: 420px;
   height: 420px;
-  background: #e43b9c;
-  opacity: 0.23;
+  background: #76528f;
+  opacity: 0.14;
   right: -100px;
   bottom: -100px;
   animation-delay: -6s;
@@ -84,8 +84,8 @@
 .nebula-three {
   width: 380px;
   height: 380px;
-  background: #bd315f;
-  opacity: 0.2;
+  background: #66539c;
+  opacity: 0.13;
   left: -100px;
   top: 30%;
   animation-delay: -10s;
