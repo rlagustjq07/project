@@ -100,7 +100,7 @@
 }
 
 .logo-symbol {
-  font-size: 42px;
+  font-size: 52px;
   color: #b9a0ff;
   text-shadow:
     0 0 10px rgba(174, 142, 255, 0.8),
@@ -116,7 +116,7 @@
 
 .logo-first,
 .logo-second {
-  font-size: 35px;
+  font-size: 44px;
   font-weight: 800;
   letter-spacing: -2px;
   color: #ffffff;
@@ -130,8 +130,8 @@
 .logo-sub {
   flex-basis: 100%;
   margin-top: 5px;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 500;
-  letter-spacing: 3px;
+  letter-spacing: 3.5px;
   color: rgba(205, 198, 235, 0.7);
 }
