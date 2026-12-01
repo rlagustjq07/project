@@ -91,36 +91,36 @@
   animation-delay: -11s;
 }
 
-/* 로고 디자인 */
+/* 로고 디자인 - 기존 크기의 2배 */
 .logo {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 32px;
   position: relative;
 }
 
 .logo-symbol {
-  font-size: 68px;
+  font-size: 136px;
   color: #b9a0ff;
   text-shadow:
-    0 0 12px rgba(174, 142, 255, 0.8),
-    0 0 30px rgba(132, 100, 230, 0.6);
+    0 0 24px rgba(174, 142, 255, 0.8),
+    0 0 60px rgba(132, 100, 230, 0.6);
 }
 
 .logo-name {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  column-gap: 5px;
+  column-gap: 10px;
 }
 
 .logo-first,
 .logo-second {
-  font-size: 58px;
+  font-size: 116px;
   font-weight: 800;
-  letter-spacing: -3px;
+  letter-spacing: -6px;
   color: #ffffff;
-  text-shadow: 0 0 22px rgba(171, 151, 255, 0.4);
+  text-shadow: 0 0 44px rgba(171, 151, 255, 0.4);
 }
 
 .logo-second {
@@ -129,9 +129,9 @@
 
 .logo-sub {
   flex-basis: 100%;
-  margin-top: 7px;
-  font-size: 11px;
+  margin-top: 14px;
+  font-size: 22px;
   font-weight: 500;
-  letter-spacing: 4px;
+  letter-spacing: 8px;
   color: rgba(205, 198, 235, 0.75);
 }
