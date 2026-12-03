@@ -108,28 +108,25 @@
     const imagePath = `cards/${card.id}.webp`;
     const fileName = `하루한장_운세카드_${card.id}_${card.series}.webp`;
 
-    try {
-      const link = document.createElement('a');
-      link.href = imagePath;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('카드 이미지를 저장했습니다!');
-    } catch (e) {
+    // 로컬 file:// 환경에서는 브라우저 정책상 download 속성이 무시되므로 오버레이도 함께 제공
+    if (window.location.protocol === 'file:') {
       $('#overlay-preview').src = imagePath;
       $('#img-overlay').hidden = false;
-    }
-  }
-
-  async function shareResult(card) {
-    if (!card) {
-      showToast('공유할 카드가 없습니다.');
       return;
     }
 
+    const link = document.createElement('a');
+    link.href = imagePath;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('카드 이미지를 저장했습니다!');
+  }
+
+  function buildShareText(card) {
     const shareUrl = window.location.href;
-    const shareText = [
+    return [
       `[하루 한장 - 오늘의 운세]`,
       `카드: No.${card.id} ${card.series} (${card.color})`,
       `• 학업운: ${card.study}`,
@@ -138,13 +135,47 @@
       ``,
       `결과 보기: ${shareUrl}`
     ].join('\n');
+  }
 
-    if (navigator.share) {
+  async function copyTextSafely(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {
+      // fallback으로 진행
+    }
+
+    const textarea = $('#share-text-box');
+    if (textarea) {
+      textarea.focus();
+      textarea.select();
+      try {
+        return document.execCommand('copy');
+      } catch (err) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  async function shareResult(card) {
+    if (!card) {
+      showToast('공유할 카드가 없습니다.');
+      return;
+    }
+
+    const shareText = buildShareText(card);
+
+    // 1. 모바일 환경에서 OS 네이티브 공유 시트 호출
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile && navigator.share) {
       try {
         await navigator.share({
           title: `오늘의 운세 - ${card.series}`,
           text: shareText,
-          url: shareUrl
+          url: window.location.href
         });
         return;
       } catch (err) {
@@ -152,17 +183,15 @@
       }
     }
 
-    try {
-      await navigator.clipboard.writeText(shareText);
-      showToast('운세 결과와 링크가 복사되었습니다!');
-    } catch (e) {
-      const textarea = document.createElement('textarea');
-      textarea.value = shareText;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      showToast('운세 결과와 링크가 복사되었습니다!');
+    // 2. PC 및 로컬 테스트 환경에서는 공유 팝업 띄우고 자동 복사 시도
+    const shareOverlay = $('#share-overlay');
+    const shareBox = $('#share-text-box');
+    shareBox.value = shareText;
+    shareOverlay.hidden = false;
+
+    const copied = await copyTextSafely(shareText);
+    if (copied) {
+      showToast('클립보드에 운세 결과가 복사되었습니다!');
     }
   }
 
@@ -186,6 +215,15 @@
 
     $('#btn-close-overlay').addEventListener('click', () => {
       $('#img-overlay').hidden = true;
+    });
+
+    $('#btn-copy-share').addEventListener('click', async () => {
+      const ok = await copyTextSafely($('#share-text-box').value);
+      showToast(ok ? '결과가 복사되었습니다!' : '텍스트를 직접 드래그해 복사해 주세요.');
+    });
+
+    $('#btn-close-share').addEventListener('click', () => {
+      $('#share-overlay').hidden = true;
     });
   }
 

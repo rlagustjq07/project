@@ -32,10 +32,21 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- 이미지 저장 오버레이 -->
   <div id="img-overlay" class="overlay" hidden>
     <p>이미지를 길게 누르거나 마우스 오른쪽 클릭으로 저장하세요.</p>
     <img id="overlay-preview" src="" alt="운세 카드 미리보기">
     <button id="btn-close-overlay" type="button">닫기</button>
+  </div>
+
+  <!-- PC 및 로컬 테스트용 공유 팝업 오버레이 -->
+  <div id="share-overlay" class="overlay" hidden>
+    <p>아래 운세 결과를 복사해 친구에게 공유해 보세요!</p>
+    <textarea id="share-text-box" readonly rows="7" style="width: min(90vw, 380px); padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: #141b4d; color: #f6f4ff; font-size: 14px; line-height: 1.5; resize: none;"></textarea>
+    <div style="display: flex; gap: 10px;">
+      <button id="btn-copy-share" type="button" style="background: #f5c96b; color: #16182c; border-color: transparent;">결과 복사하기</button>
+      <button id="btn-close-share" type="button">닫기</button>
+    </div>
   </div>
 
   <script src="cards.js"></script>
