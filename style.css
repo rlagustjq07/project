@@ -396,3 +396,64 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ── 카드 선택 화면 추가 스타일 ── */
+
+.pick-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 400px);
+  margin-top: 28px;
+}
+
+.pick-actions button {
+  flex: 1;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  background: rgba(20, 24, 70, 0.9);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pick-actions button:hover {
+  background: rgba(232, 200, 119, 0.16);
+  transform: translateY(-2px);
+}
+
+#btn-redo {
+  background: linear-gradient(180deg, #f3dc9c, #d9b25c);
+  color: #2a1d05;
+}
+
+.card.is-flipped {
+  cursor: default;
+}
+
+.card.is-flipped:hover {
+  transform: none;
+}
+
+.card.is-dimmed {
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .deck {
+    gap: 7px;
+  }
+
+  .pick-title {
+    font-size: 17px;
+  }
+
+  .pick-actions {
+    gap: 8px;
+  }
+}
