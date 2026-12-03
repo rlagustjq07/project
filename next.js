@@ -108,7 +108,6 @@
     const imagePath = `cards/${card.id}.webp`;
     const fileName = `하루한장_운세카드_${card.id}_${card.series}.webp`;
 
-    // 로컬 file:// 환경에서는 브라우저 정책상 download 속성이 무시되므로 오버레이도 함께 제공
     if (window.location.protocol === 'file:') {
       $('#overlay-preview').src = imagePath;
       $('#img-overlay').hidden = false;
@@ -125,39 +124,36 @@
   }
 
   function buildShareText(card) {
-    const shareUrl = window.location.href;
     return [
       `[하루 한장 - 오늘의 운세]`,
       `카드: No.${card.id} ${card.series} (${card.color})`,
       `• 학업운: ${card.study}`,
       `• 연애운: ${card.love}`,
-      `• 우정운: ${card.friend}`,
-      ``,
-      `결과 보기: ${shareUrl}`
+      `• 우정운: ${card.friend}`
     ].join('\n');
   }
 
-  async function copyTextSafely(text) {
+  async function copyFromElement(element) {
+    if (!element) return false;
+    const text = element.value;
+
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
         return true;
       }
     } catch (e) {
-      // fallback으로 진행
+      // fallback 실행
     }
 
-    const textarea = $('#share-text-box');
-    if (textarea) {
-      textarea.focus();
-      textarea.select();
-      try {
-        return document.execCommand('copy');
-      } catch (err) {
-        return false;
-      }
+    element.focus();
+    element.select();
+    element.setSelectionRange(0, text.length);
+    try {
+      return document.execCommand('copy');
+    } catch (err) {
+      return false;
     }
-    return false;
   }
 
   async function shareResult(card) {
@@ -167,15 +163,15 @@
     }
 
     const shareText = buildShareText(card);
+    const shareUrl = window.location.href;
 
-    // 1. 모바일 환경에서 OS 네이티브 공유 시트 호출
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isMobile && navigator.share) {
       try {
         await navigator.share({
           title: `오늘의 운세 - ${card.series}`,
           text: shareText,
-          url: window.location.href
+          url: shareUrl
         });
         return;
       } catch (err) {
@@ -183,16 +179,14 @@
       }
     }
 
-    // 2. PC 및 로컬 테스트 환경에서는 공유 팝업 띄우고 자동 복사 시도
     const shareOverlay = $('#share-overlay');
     const shareBox = $('#share-text-box');
-    shareBox.value = shareText;
-    shareOverlay.hidden = false;
+    const urlBox = $('#share-url-box');
 
-    const copied = await copyTextSafely(shareText);
-    if (copied) {
-      showToast('클립보드에 운세 결과가 복사되었습니다!');
-    }
+    shareBox.rows = 7;
+    shareBox.value = shareText;
+    urlBox.value = shareUrl;
+    shareOverlay.hidden = false;
   }
 
   function init() {
@@ -218,8 +212,13 @@
     });
 
     $('#btn-copy-share').addEventListener('click', async () => {
-      const ok = await copyTextSafely($('#share-text-box').value);
-      showToast(ok ? '결과가 복사되었습니다!' : '텍스트를 직접 드래그해 복사해 주세요.');
+      const ok = await copyFromElement($('#share-text-box'));
+      showToast(ok ? '운세 결과가 복사되었습니다!' : '텍스트를 직접 선택해 복사해 주세요.');
+    });
+
+    $('#btn-copy-url').addEventListener('click', async () => {
+      const ok = await copyFromElement($('#share-url-box'));
+      showToast(ok ? '결과 페이지 링크가 복사되었습니다!' : '링크를 직접 선택해 복사해 주세요.');
     });
 
     $('#btn-close-share').addEventListener('click', () => {
