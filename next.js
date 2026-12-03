@@ -196,7 +196,7 @@
     renderResult(selectedCard);
 
     $('#btn-retry').addEventListener('click', () => {
-      window.location.href = 'index.html';
+        window.location.href = 'index.html?retry=1';
     });
 
     $('#btn-save').addEventListener('click', () => {
