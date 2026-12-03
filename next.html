@@ -15,9 +15,15 @@
     <section id="screen-result" class="screen screen-result">
       <div id="result" aria-live="polite"></div>
 
-      <button id="btn-retry" class="btn-redo" type="button" style="width: min(100%, 440px);">
-        다른 카드 다시 뽑기
-      </button>
+    
+     <div style="display: flex; flex-direction: column; gap: 10px; width: min(100%, 440px);">
+        <button id="btn-retry" class="btn-redo" type="button" style="width: 100%; margin: 0;">
+          다른 카드 다시 뽑기
+        </button>
+        <button id="btn-home" class="btn-redo" type="button" style="width: 100%; margin: 0; background: transparent; border-color: rgba(255,255,255,0.18); color: #cfd5f5;">
+          홈으로 돌아가기
+        </button>
+      </div>
 
       <p class="disclaimer">
         오늘의 운세는 가벼운 즐거움을 위한 메시지입니다.

@@ -196,9 +196,13 @@
     renderResult(selectedCard);
 
     $('#btn-retry').addEventListener('click', () => {
-        window.location.href = 'index.html?retry=1';
+      window.location.href = 'index.html?retry=1';
     });
 
+    $('#btn-home').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+    
     $('#btn-save').addEventListener('click', () => {
       saveCardImage(selectedCard);
     });
