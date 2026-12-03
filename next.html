@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>오늘의 운세 결과 - 하루 한장</title>
+  <meta name="description" content="선택한 운세 카드의 상세 결과를 확인해 보세요.">
+  <meta name="theme-color" content="#0b1030">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sky" class="sky" aria-hidden="true"></div>
+
+  <main>
+    <section id="screen-result" class="screen screen-result">
+      <div id="result" aria-live="polite"></div>
+
+      <button id="btn-retry" class="btn-redo" type="button" style="width: min(100%, 440px);">
+        다른 카드 다시 뽑기
+      </button>
+
+      <p class="disclaimer">
+        오늘의 운세는 가벼운 즐거움을 위한 메시지입니다.
+      </p>
+    </section>
+  </main>
+
+  <script src="cards.js"></script>
+  <script src="next.js"></script>
+</body>
+</html>
