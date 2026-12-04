@@ -1,4 +1,19 @@
 
+/* 기본 설정 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Noto Sans KR", sans-serif;
+  color: #fff;
+  background: #090718;
+}
+
 /* 우주 배경 */
 .background {
   position: fixed;
@@ -6,146 +21,655 @@
   z-index: -1;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 22% 28%, rgba(91, 48, 160, 0.34), transparent 42%),
-    radial-gradient(ellipse at 78% 65%, rgba(42, 75, 165, 0.3), transparent 45%),
-    radial-gradient(ellipse at 55% 10%, rgba(75, 55, 145, 0.2), transparent 45%),
-    radial-gradient(ellipse at 10% 90%, rgba(35, 65, 125, 0.2), transparent 42%),
-    linear-gradient(135deg, #080817 0%, #17102f 38%, #10152e 72%, #080b19 100%);
+    radial-gradient(ellipse at 75% 48%, rgba(105, 61, 175, 0.28), transparent 42%),
+    radial-gradient(ellipse at 15% 80%, rgba(61, 44, 130, 0.22), transparent 45%),
+    linear-gradient(120deg, #090716, #17102f 55%, #0b0a20);
 }
 
-/* 왼쪽 위 보라색 성운 */
-.background::before {
-  content: "";
-  position: absolute;
-  width: 900px;
-  height: 900px;
-  left: -300px;
-  top: -400px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(133, 75, 210, 0.3),
-    rgba(100, 65, 175, 0.13) 42%,
-    transparent 70%
-  );
-  filter: blur(65px);
-  animation: lightFlow 18s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-/* 오른쪽 아래 푸른 성운 */
+.background::before,
 .background::after {
   content: "";
   position: absolute;
-  width: 950px;
-  height: 950px;
-  right: -300px;
-  bottom: -450px;
+  width: 750px;
+  height: 750px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(55, 95, 195, 0.28),
-    rgba(75, 65, 165, 0.12) 45%,
-    transparent 70%
-  );
-  filter: blur(70px);
-  animation: lightFlow 22s ease-in-out infinite alternate-reverse;
+  filter: blur(100px);
   pointer-events: none;
 }
 
-/* 천천히 움직이는 성운 */
+.background::before {
+  top: -350px;
+  left: -200px;
+  background: rgba(116, 72, 190, 0.22);
+}
+
+.background::after {
+  right: -250px;
+  bottom: -400px;
+  background: rgba(67, 91, 190, 0.2);
+}
+
 .nebula {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
-  pointer-events: none;
-  animation: nebulaMove 20s ease-in-out infinite alternate;
+  filter: blur(100px);
+  animation: nebulaMove 18s ease-in-out infinite alternate;
 }
 
 .nebula-one {
-  width: 520px;
-  height: 520px;
-  background: #7650c5;
-  opacity: 0.2;
-  top: 12%;
-  left: 24%;
+  width: 400px;
+  height: 400px;
+  left: 30%;
+  top: 15%;
+  background: #7545bb;
+  opacity: 0.16;
 }
 
 .nebula-two {
-  width: 480px;
-  height: 480px;
-  background: #426fc5;
-  opacity: 0.18;
-  right: -100px;
-  bottom: -100px;
-  animation-delay: -7s;
+  width: 500px;
+  height: 500px;
+  right: 5%;
+  bottom: -10%;
+  background: #4357b5;
+  opacity: 0.16;
+  animation-delay: -6s;
 }
 
 .nebula-three {
-  width: 420px;
-  height: 420px;
-  background: #55428f;
-  opacity: 0.16;
-  left: -120px;
-  top: 45%;
-  animation-delay: -11s;
+  width: 350px;
+  height: 350px;
+  left: -10%;
+  bottom: 5%;
+  background: #6b3b9f;
+  opacity: 0.15;
+  animation-delay: -10s;
 }
 
-/* 로고 디자인 */
+@keyframes nebulaMove {
+  from { transform: translate(0, 0); }
+  to { transform: translate(35px, -25px); }
+}
+
+/* 헤더 */
+.header {
+  position: relative;
+  z-index: 5;
+  width: min(1450px, 90%);
+  margin: 0 auto;
+  padding-top: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .logo {
   display: flex;
   align-items: center;
-  gap: 22px;
-  position: relative;
+  gap: 15px;
 }
 
 .logo-symbol {
-  font-size: 95px;
-  color: #b9a0ff;
-  text-shadow:
-    0 0 17px rgba(174, 142, 255, 0.8),
-    0 0 42px rgba(132, 100, 230, 0.6);
+  font-size: 53px;
+  color: #d4bdff;
+  text-shadow: 0 0 25px rgba(187, 145, 255, 0.8);
 }
 
 .logo-name {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  column-gap: 7px;
+  column-gap: 4px;
 }
 
 .logo-first,
 .logo-second {
-  font-size: 81px;
+  font-size: 37px;
   font-weight: 800;
-  letter-spacing: -4px;
-  color: #ffffff;
-  text-shadow: 0 0 31px rgba(171, 151, 255, 0.4);
+  letter-spacing: -2px;
+  color: #fff;
 }
 
 .logo-second {
-  color: #c7b5ff;
+  color: #c9b1ff;
 }
 
 .logo-sub {
   flex-basis: 100%;
-  margin-top: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 5.5px;
-  color: rgba(205, 198, 235, 0.75);
+  margin-top: 3px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(220, 210, 255, 0.65);
 }
 
-/* 오른쪽 상단 슬로건 */
 .header-text {
-  font-size: 21px;
-  font-weight: 500;
+  font-size: 14px;
   letter-spacing: 2px;
-  color: rgba(230, 222, 255, 0.9);
-  text-shadow:
-    0 0 12px rgba(180, 150, 255, 0.35),
-    0 0 25px rgba(130, 100, 220, 0.2);
-  text-align: right;
+  color: rgba(226, 215, 255, 0.8);
+}
+
+/* 메인 레이아웃 */
+.main {
   position: relative;
-  top: -85px;
+  width: min(1450px, 90%);
+  min-height: calc(100vh - 145px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 20px 0 75px;
+}
+
+/* 왼쪽 소개 */
+.hero {
+  position: relative;
+  z-index: 2;
+  padding-left: 45px;
+  animation: fadeUp 1.1s ease both;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 32px;
+  color: #c9aaff;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.eyebrow span {
+  width: 32px;
+  height: 1px;
+  background: #a98be7;
+  box-shadow: 0 0 10px #a98be7;
+}
+
+.hero-subtitle {
+  margin-bottom: 20px;
+  color: #b69ce9;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  margin-bottom: 25px;
+  font-size: clamp(42px, 4.3vw, 66px);
+  line-height: 1.4;
+  letter-spacing: -3px;
+  font-weight: 700;
+  text-shadow: 0 0 30px rgba(177, 145, 255, 0.2);
+}
+
+.description {
+  color: rgba(224, 216, 244, 0.72);
+  font-size: 15px;
+  line-height: 2.1;
+  letter-spacing: 0.2px;
+}
+
+.start-button {
+  margin-top: 42px;
+  padding: 17px 29px;
+  min-width: 235px;
+  border: 1px solid rgba(205, 176, 255, 0.75);
+  border-radius: 5px;
+  color: #fff;
+  background: linear-gradient(110deg, #7550ae, #49316f);
+  box-shadow: 0 0 25px rgba(144, 101, 215, 0.28);
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.start-button span {
+  margin-left: 22px;
+  font-size: 19px;
+}
+
+.start-button:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(110deg, #9169ce, #60428d);
+  box-shadow: 0 0 35px rgba(168, 122, 240, 0.48);
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 85px;
+  color: rgba(197, 179, 229, 0.48);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.hero-bottom-line {
+  width: 35px;
+  height: 1px;
+  background: rgba(190, 158, 240, 0.6);
+}
+
+/* 오른쪽 마법책 영역 */
+.book-area {
+  position: relative;
+  min-height: 590px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  animation: bookAppear 1.5s ease both;
+}
+
+@keyframes bookAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 마법진 */
+.magic-circle {
+  position: absolute;
+  width: 470px;
+  height: 470px;
+  border: 1px solid rgba(195, 157, 255, 0.25);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow:
+    0 0 40px rgba(135, 90, 220, 0.12),
+    inset 0 0 45px rgba(135, 90, 220, 0.1);
+  animation: rotateCircle 55s linear infinite;
+}
+
+.magic-circle::before,
+.magic-circle::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(202, 174, 255, 0.22);
+  border-radius: 50%;
+}
+
+.magic-circle::before {
+  inset: 25px;
+}
+
+.magic-circle::after {
+  inset: 55px;
+  border-style: dashed;
+}
+
+.magic-circle-inner {
+  width: 270px;
+  height: 270px;
+  border: 1px solid rgba(207, 174, 255, 0.2);
+  transform: rotate(45deg);
+}
+
+.magic-circle-symbol {
+  position: absolute;
+  color: #d9c1ff;
+  font-size: 65px;
+  text-shadow: 0 0 30px #a77bff;
+}
+
+@keyframes rotateCircle {
+  to { transform: rotate(360deg); }
+}
+
+/* 마법책 */
+.magic-book {
+  position: relative;
+  z-index: 2;
+  width: 490px;
+  height: 340px;
+  transform: rotate(-8deg) rotateY(-9deg);
+  animation: bookFloat 5s ease-in-out infinite;
+}
+
+@keyframes bookFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg) rotateY(-9deg);
+  }
+  50% {
+    transform: translateY(-17px) rotate(-6deg) rotateY(-5deg);
+  }
+}
+
+.book-shadow {
+  position: absolute;
+  width: 90%;
+  height: 50px;
+  left: 5%;
+  bottom: -35px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  filter: blur(25px);
+}
+
+.book {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  padding: 20px 15px 27px;
+  border: 5px solid #4b2b66;
+  border-radius: 13px 13px 20px 20px;
+  background: linear-gradient(145deg, #3d2359, #1b102d 75%);
+  box-shadow:
+    0 0 0 2px #c49a53,
+    0 0 0 7px #38204c,
+    0 25px 55px rgba(0, 0, 0, 0.65),
+    0 0 55px rgba(157, 102, 226, 0.35);
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(224, 186, 112, 0.65);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.book-page {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #f2dfb8, #c7a977);
+  box-shadow: inset 0 0 18px rgba(90, 53, 23, 0.28);
+}
+
+.book-page-left {
+  border-radius: 5px 0 0 5px;
+  transform: skewY(2deg);
+  transform-origin: right center;
+}
+
+.book-page-right {
+  border-radius: 0 5px 5px 0;
+  transform: skewY(-2deg);
+  transform-origin: left center;
+}
+
+.page-border {
+  height: 100%;
+  border: 1px solid rgba(101, 61, 37, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  color: #65452f;
+}
+
+.page-decoration,
+.page-decoration-bottom {
+  font-size: 22px;
+  color: #98713d;
+}
+
+.page-title {
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.page-symbol {
+  font-size: 65px;
+  color: #76519b;
+  text-shadow: 0 0 15px rgba(128, 76, 163, 0.4);
+}
+
+.page-lines {
+  width: 65%;
+  height: 1px;
+  background: rgba(102, 70, 45, 0.25);
+}
+
+.book-spine {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  bottom: 18px;
+  left: 50%;
+  width: 9px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #39203d, #a47749, #39203d);
+  box-shadow: 0 0 10px rgba(44, 23, 50, 0.8);
+}
+
+.book-cover-decoration {
+  position: absolute;
+  z-index: 4;
+  inset: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.book-cover-decoration span {
+  position: absolute;
+  top: -12px;
+  color: #f3d18a;
+  font-size: 30px;
+  text-shadow: 0 0 15px #e3b65f;
+}
+
+.book-glow {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(173, 115, 255, 0.22);
+  filter: blur(65px);
+}
+
+/* 책 주변 별 */
+.book-star {
+  position: absolute;
+  z-index: 4;
+  color: #f0d7a1;
+  text-shadow: 0 0 15px #e5c17d, 0 0 30px #a77bff;
+  animation: starTwinkle 2.5s ease-in-out infinite alternate;
+}
+
+.star-one {
+  top: 12%;
+  left: 19%;
+  font-size: 25px;
+}
+
+.star-two {
+  top: 24%;
+  right: 10%;
+  font-size: 34px;
+  animation-delay: -1s;
+}
+
+.star-three {
+  bottom: 20%;
+  left: 13%;
+  font-size: 20px;
+  animation-delay: -1.5s;
+}
+
+.star-four {
+  top: 8%;
+  right: 29%;
+  font-size: 17px;
+  animation-delay: -0.5s;
+}
+
+.star-five {
+  bottom: 14%;
+  right: 18%;
+  font-size: 28px;
+  animation-delay: -2s;
+}
+
+@keyframes starTwinkle {
+  from {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* 책 아래 문구 */
+.book-caption {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  color: rgba(225, 203, 255, 0.7);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.book-caption span {
+  color: #d7b477;
+}
+
+/* 하단 */
+.footer {
+  position: relative;
+  z-index: 2;
+  padding: 15px 20px 25px;
+  text-align: center;
+  color: rgba(190, 170, 225, 0.4);
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.footer span {
+  margin: 0 10px;
+  color: #b99bdf;
+}
+
+/* 등장 애니메이션 */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 태블릿 */
+@media (max-width: 1000px) {
+  .main {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .hero {
+    padding-left: 10px;
+  }
+
+  .magic-book {
+    transform: scale(0.8) rotate(-8deg);
+  }
+
+  .magic-circle {
+    transform: scale(0.8);
+  }
+
+  .book-area {
+    min-height: 500px;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 700px) {
+  .header {
+    padding-top: 25px;
+    align-items: flex-start;
+  }
+
+  .logo-symbol {
+    font-size: 38px;
+  }
+
+  .logo-first,
+  .logo-second {
+    font-size: 27px;
+  }
+
+  .logo-sub {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .header-text {
+    max-width: 130px;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: right;
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    padding-top: 75px;
+    gap: 30px;
+  }
+
+  .hero {
+    width: 100%;
+    padding: 0 5px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .hero-bottom {
+    margin-top: 45px;
+  }
+
+  .book-area {
+    width: 100%;
+    min-height: 390px;
+    transform: scale(0.75);
+    transform-origin: top center;
+    margin-bottom: -85px;
+  }
+
+  .magic-circle {
+    width: 390px;
+    height: 390px;
+  }
+
+  .magic-book {
+    width: 420px;
+    height: 290px;
+  }
+
+  .footer {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
 }
