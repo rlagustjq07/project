@@ -1,48 +1,121 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>오늘의 운세 카드</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>하루 한장</title>
   <meta name="description" content="마음이 가는 카드 한 장을 골라 보세요.">
-  <meta name="theme-color" content="#0b1030">
+  <meta name="theme-color" content="#070b24">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 기존 별빛 효과: app.js가 생성하는 별을 유지 -->
   <div id="sky" class="sky" aria-hidden="true"></div>
 
   <main>
-    <!-- 메인 화면 -->
+    <!-- 새 마법책 메인 화면 -->
     <section id="screen-start" class="screen screen-start">
-      <header class="topbar">
-        <span class="brand">하루 한장</span>
-        <p class="tagline">마음이 가는 카드 한 장을 골라 보세요</p>
+      <div class="background" aria-hidden="true">
+        <div class="nebula nebula-one"></div>
+        <div class="nebula nebula-two"></div>
+        <div class="nebula nebula-three"></div>
+        <div class="stars"></div>
+      </div>
+
+      <header class="header">
+        <div class="logo">
+          <span class="logo-symbol">✧</span>
+          <div class="logo-name">
+            <span class="logo-first">하루</span>
+            <span class="logo-second">한장</span>
+            <span class="logo-sub">A LITTLE FORTUNE EVERY DAY</span>
+          </div>
+        </div>
+        <hr class="header-line">
+        <p class="header-text">당신의 하루에 찾아온 작은 운명</p>
       </header>
 
-      <div class="hero">
-        <div class="deco-card deco-left" aria-hidden="true"></div>
-
-        <div class="hero-center">
-          <h1>하루 한장</h1>
-          <button id="btn-start" class="btn-primary" type="button">
-            운세 카드 뽑으러 가기
+      <div class="main">
+        <section class="hero">
+          <div class="eyebrow">
+            <span></span>
+            YOUR DESTINY AWAITS
+            <span></span>
+          </div>
+          <p class="hero-subtitle">THE SECRET BOOK OF DESTINY</p>
+          <h1>오늘의 운명을<br>펼쳐보세요.</h1>
+          <p class="description">
+            오래된 마법책 속에 숨겨진 당신만의 이야기.<br>
+            별들이 전하는 특별한 메시지를 만나보세요.
+          </p>
+          <button id="btn-start" class="start-button" type="button">
+            오늘의 운명 확인하기
+            <span>→</span>
           </button>
-        </div>
+          <div class="hero-bottom">
+            <span class="hero-bottom-line"></span>
+            <span>OPEN THE BOOK, FIND YOUR DESTINY</span>
+          </div>
+        </section>
 
-        <div class="deco-card deco-right" aria-hidden="true"></div>
+        <section class="book-area" aria-label="신비로운 운명의 마법책">
+          <div class="magic-circle">
+            <div class="magic-circle-inner"></div>
+            <div class="magic-circle-symbol">✧</div>
+          </div>
+          <span class="book-star star-one">✦</span>
+          <span class="book-star star-two">✧</span>
+          <span class="book-star star-three">✦</span>
+          <span class="book-star star-four">✧</span>
+          <span class="book-star star-five">✦</span>
+
+          <div class="magic-book">
+            <div class="book-shadow"></div>
+            <div class="book">
+              <div class="book-page book-page-left">
+                <div class="page-border">
+                  <span class="page-decoration">✧</span>
+                  <span class="page-title">THE STARS</span>
+                  <span class="page-symbol">☾</span>
+                  <span class="page-lines"></span>
+                  <span class="page-lines"></span>
+                  <span class="page-lines"></span>
+                  <span class="page-decoration-bottom">✦</span>
+                </div>
+              </div>
+              <div class="book-page book-page-right">
+                <div class="page-border">
+                  <span class="page-decoration">✧</span>
+                  <span class="page-title">YOUR DESTINY</span>
+                  <span class="page-symbol">☼</span>
+                  <span class="page-lines"></span>
+                  <span class="page-lines"></span>
+                  <span class="page-lines"></span>
+                  <span class="page-decoration-bottom">✦</span>
+                </div>
+              </div>
+              <div class="book-spine"></div>
+              <div class="book-cover-decoration"><span>✧</span></div>
+            </div>
+            <div class="book-glow"></div>
+          </div>
+          <p class="book-caption"><span>✦</span> THE BOOK OF FORTUNE <span>✦</span></p>
+        </section>
       </div>
+
+      <footer class="footer">
+        <span>✧</span>
+        THE UNIVERSE HAS A MESSAGE FOR YOU
+        <span>✧</span>
+      </footer>
     </section>
 
-    <!-- 카드 선택 화면 -->
+    <!-- 기존 카드 선택 화면: app.js가 사용하는 ID와 구조 유지 -->
     <section id="screen-pick" class="screen" hidden>
       <h2 id="pick-title" class="pick-title">
         마음이 가는 카드 한 장을 골라 주세요
       </h2>
-
       <div id="deck" class="deck" role="group" aria-label="운세 카드 16장"></div>
-
-      <!-- 카드 선택 후 나타나는 버튼 -->
       <div id="pick-actions" class="pick-actions" hidden>
         <button id="btn-redo" type="button">다시 뽑기</button>
         <button id="btn-home" type="button">처음으로</button>
@@ -59,6 +132,5 @@
       document.getElementById('btn-start')?.click();
     }
   </script>
-</body>
 </body>
 </html>

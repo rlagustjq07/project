@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 우주 배경 -->
   <div class="background">
     <div class="nebula nebula-one"></div>
     <div class="nebula nebula-two"></div>
@@ -15,110 +16,136 @@
     <div class="stars"></div>
   </div>
 
+  <!-- 상단 헤더 -->
   <header class="header">
     <div class="logo">
       <span class="logo-symbol">✧</span>
       <div class="logo-name">
-        <span class="logo-first">하루</span><span class="logo-second">한장</span>
+        <span class="logo-first">하루</span>
+        <span class="logo-second">한장</span>
         <span class="logo-sub">A LITTLE FORTUNE EVERY DAY</span>
       </div>
     </div>
 
+    <hr class="header-line">
+
     <p class="header-text">당신의 하루에 찾아온 작은 운명</p>
   </header>
 
+  <!-- 메인 화면 -->
   <main class="main">
 
-    <!-- 왼쪽 장식 영역 -->
-    <aside class="side-panel left-panel">
-      <div class="left-number">01</div>
-      <div class="vertical-line"></div>
-
-      <p class="side-heading">TODAY'S<br>MESSAGE</p>
-
-      <div class="decorative-orbit">
-        <div class="orbit-circle"></div>
-        <div class="orbit-core">✦</div>
-        <span class="orbit-dot"></span>
-      </div>
-
-      <p class="side-description">
-        매일 새롭게 펼쳐지는<br>
-        당신만의 이야기
-      </p>
-    </aside>
-
-    <!-- 중앙 메인 영역 -->
+    <!-- 왼쪽 소개 영역 -->
     <section class="hero">
       <div class="eyebrow">
         <span></span>
-        DISCOVER YOUR DESTINY
+        YOUR DESTINY AWAITS
         <span></span>
       </div>
 
-      <div class="moon-area">
-        <div class="moon-halo"></div>
-        <div class="moon"></div>
-        <span class="moon-star moon-star-one">✦</span>
-        <span class="moon-star moon-star-two">✧</span>
-        <span class="moon-star moon-star-three">✦</span>
-      </div>
-
       <p class="hero-subtitle">
-        YOUR DESTINY IS WRITTEN IN THE STARS
+        THE SECRET BOOK OF DESTINY
       </p>
 
       <h1>
-        오늘 당신에게<br>
-        어떤 운명이 기다릴까요?
+        오늘의 운명을<br>
+        펼쳐보세요.
       </h1>
 
       <p class="description">
-        별들이 전하는 작은 신호에 귀를 기울여 보세요.<br>
-        당신의 오늘을 위한 특별한 메시지가 기다리고 있습니다.
+        오래된 마법책 속에 숨겨진 당신만의 이야기.<br>
+        별들이 전하는 특별한 메시지를 만나보세요.
       </p>
 
       <button class="start-button" type="button">
         오늘의 운명 확인하기
         <span>→</span>
       </button>
+
+      <div class="hero-bottom">
+        <span class="hero-bottom-line"></span>
+        <span>OPEN THE BOOK, FIND YOUR DESTINY</span>
+      </div>
     </section>
 
-    <!-- 오른쪽 장식 영역 -->
-    <aside class="side-panel right-panel">
-      <p class="right-heading">YOUR DAILY<br>FORTUNE</p>
+    <!-- 오른쪽 마법책 영역 -->
+    <section class="book-area" aria-label="신비로운 운명의 마법책">
 
-      <div class="fortune-item">
-        <span class="fortune-icon">♡</span>
-        <div>
-          <p class="fortune-title">LOVE</p>
-          <p class="fortune-korean">사랑과 관계</p>
-        </div>
+      <!-- 책 뒤쪽 마법진 -->
+      <div class="magic-circle">
+        <div class="magic-circle-inner"></div>
+        <div class="magic-circle-symbol">✧</div>
       </div>
 
-      <div class="fortune-item">
-        <span class="fortune-icon">✧</span>
-        <div>
-          <p class="fortune-title">LUCK</p>
-          <p class="fortune-korean">행운과 기회</p>
+      <!-- 주변 별 장식 -->
+      <span class="book-star star-one">✦</span>
+      <span class="book-star star-two">✧</span>
+      <span class="book-star star-three">✦</span>
+      <span class="book-star star-four">✧</span>
+      <span class="book-star star-five">✦</span>
+
+      <!-- 마법책 -->
+      <div class="magic-book">
+
+        <!-- 책 아래 그림자 -->
+        <div class="book-shadow"></div>
+
+        <!-- 책 본체 -->
+        <div class="book">
+          <!-- 왼쪽 페이지 -->
+          <div class="book-page book-page-left">
+            <div class="page-border">
+              <span class="page-decoration">✧</span>
+              <span class="page-title">THE STARS</span>
+              <span class="page-symbol">☾</span>
+              <span class="page-lines"></span>
+              <span class="page-lines"></span>
+              <span class="page-lines"></span>
+              <span class="page-decoration-bottom">✦</span>
+            </div>
+          </div>
+
+          <!-- 오른쪽 페이지 -->
+          <div class="book-page book-page-right">
+            <div class="page-border">
+              <span class="page-decoration">✧</span>
+              <span class="page-title">YOUR DESTINY</span>
+              <span class="page-symbol">☼</span>
+              <span class="page-lines"></span>
+              <span class="page-lines"></span>
+              <span class="page-lines"></span>
+              <span class="page-decoration-bottom">✦</span>
+            </div>
+          </div>
+
+          <!-- 책 중앙 제본 부분 -->
+          <div class="book-spine"></div>
+
+          <!-- 책 표지 장식 -->
+          <div class="book-cover-decoration">
+            <span>✧</span>
+          </div>
         </div>
+
+        <!-- 책 위 마법의 빛 -->
+        <div class="book-glow"></div>
       </div>
 
-      <div class="fortune-item">
-        <span class="fortune-icon">☾</span>
-        <div>
-          <p class="fortune-title">FUTURE</p>
-          <p class="fortune-korean">오늘의 흐름</p>
-        </div>
-      </div>
+      <p class="book-caption">
+        <span>✦</span>
+        THE BOOK OF FORTUNE
+        <span>✦</span>
+      </p>
+    </section>
 
-      <div class="right-bottom-line"></div>
-      <p class="right-caption">LET THE STARS GUIDE YOU</p>
-    </aside>
-
-    <div class="bottom-text">
-      THE UNIVERSE HAS A MESSAGE FOR YOU
-    </div>
   </main>
+
+  <!-- 하단 장식 문구 -->
+  <footer class="footer">
+    <span>✧</span>
+    THE UNIVERSE HAS A MESSAGE FOR YOU
+    <span>✧</span>
+  </footer>
+
 </body>
 </html>
