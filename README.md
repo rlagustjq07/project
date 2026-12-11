@@ -136,6 +136,14 @@ project/
 - **GitHub 저장소:** https://github.com/rlagustjq07/project
 - **웹사이트:** https://rlagustjq07.github.io/project/
 
+## 저작권 및 이용 안내
+
+본 프로젝트는 학습 및 교육 목적으로 제작된 팀 프로젝트입니다.
+
+프로젝트의 코드와 디자인은 열람 및 학습 참고 목적으로 공개합니다. 사전 허가 없이 프로젝트의 코드, 이미지 및 디자인을 복제하거나 수정하여 재배포하는 행위는 허용하지 않습니다.
+
+Copyright © 2026 하루 한장 프로젝트 팀.
+
 ---
 
 **YOUR DESTINY IS WRITTEN IN THE STARS.**  
