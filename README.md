@@ -1,4 +1,4 @@
-# 🌟 하루 한장 (Your Destiny Is Written in the Stars)
+7# 🌟 하루 한장 (Your Destiny Is Written in the Stars)
 
 ## 1. 프로젝트 소개
 
